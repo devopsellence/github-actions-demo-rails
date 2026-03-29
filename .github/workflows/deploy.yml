@@ -12,7 +12,7 @@ jobs:
       DEVOPSELLENCE_SECRETS: ${{ secrets.DEVOPSELLENCE_SECRETS }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Deploy with devopsellence
         uses: devopsellence/deploy-action@v1
