@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #020617;
+  --color-panel: #0f172a;
+  --color-panel-soft: #172033;
+  --color-accent: #f97316;
+  --color-accent-soft: #fdba74;
+  --color-cream: #fff7ed;
+}
