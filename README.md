@@ -46,7 +46,7 @@ export WORKER_MARKER_SECRET="worker-only"
 
 ## GitHub Actions deploy
 
-The repo ships with `.github/workflows/deploy.yml`. Add these repository values in GitHub:
+The repo ships with `.github/workflows/deploy.yml` and deploys with [`devopsellence/deploy-action`](https://github.com/devopsellence/deploy-action). Add these repository values in GitHub:
 
 ### Secret: `DEVOPSELLENCE_TOKEN`
 
