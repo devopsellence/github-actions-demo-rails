@@ -18,5 +18,3 @@ jobs:
         uses: devopsellence/deploy-action@v1
         with:
           token: ${{ secrets.DEVOPSELLENCE_TOKEN }}
-          organization: devopsellence
-          project: github-actions-demo-rails

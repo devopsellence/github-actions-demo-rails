@@ -1,56 +1,41 @@
 # github-actions-demo-rails
 
-Public Rails 8 demo for deploying with `devopsellence/deploy-action` and showcasing:
+Rails 8 reference app for [`devopsellence/deploy-action`](https://github.com/devopsellence/deploy-action).
+
+Fork it, create a deploy token at [devopsellence.com/setup/github-actions](https://www.devopsellence.com/setup/github-actions), add the token to your fork, and push to `main`.
+
+It demonstrates:
 
 - GitHub-managed env vars
 - GitHub-managed secrets
-- a dedicated `worker` service
-- a shared mounted volume at `/rails/storage`
+- a separate `worker` service
+- a shared volume mounted at `/rails/storage`
 
 ## What the app demonstrates
 
-The home page shows:
+The dashboard shows:
 
 - env vars visible to the `web` process
-- secret presence plus short fingerprints, never raw secret values
+- secret presence plus fingerprints, never raw secret values
 - a button that queues a background job
 - artifacts written by the `worker` into mounted storage
 
-The worker writes JSON reports into `storage/demo/reports`. Because both runtime services mount the same volume, the `web` app can immediately list and download those files after the job completes.
+The worker writes JSON reports into `storage/demo/reports`. Because both services mount the same volume, the `web` app can immediately list and download those files after the job completes.
 
-## Local development
+## Deploy Your Fork
 
-```bash
-bin/setup
-bin/rails db:prepare
-bin/dev
-```
+1. Fork this repository.
+2. Open [devopsellence.com/setup/github-actions](https://www.devopsellence.com/setup/github-actions), create your project, and generate a deploy token.
+3. Update [`devopsellence.yml`](./devopsellence.yml) with your `organization` and `project` values from the setup flow.
+4. In your fork, add repository secret `DEVOPSELLENCE_TOKEN` with the token from setup.
+5. Optional: add `DEVOPSELLENCE_ENV_VARS` and `DEVOPSELLENCE_SECRETS` shown below.
+6. Push to `main`.
 
-In a second terminal, start the worker:
+The included workflow in [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) will deploy from your fork and reads the app identity from `devopsellence.yml`.
 
-```bash
-bin/jobs
-```
+## Optional GitHub Runtime Values
 
-Optional demo env:
-
-```bash
-export BANNER_TEXT="local demo"
-export DEMO_MODE="local"
-export APP_REGION="laptop"
-export REPORT_KIND="manual-run"
-export WORKER_LABEL="local-worker"
-export DEMO_SIGNING_KEY="replace-me"
-export WORKER_MARKER_SECRET="worker-only"
-```
-
-## GitHub Actions deploy
-
-The repo ships with `.github/workflows/deploy.yml` and deploys with [`devopsellence/deploy-action`](https://github.com/devopsellence/deploy-action). Add these repository values in GitHub:
-
-### Secret: `DEVOPSELLENCE_TOKEN`
-
-Deploy token from the `devopsellence` setup flow.
+Add these in GitHub under `Settings -> Secrets and variables -> Actions`.
 
 ### Variable: `DEVOPSELLENCE_ENV_VARS`
 
@@ -81,9 +66,9 @@ Deploy token from the `devopsellence` setup flow.
 }
 ```
 
-Push to `main`, then the workflow will sync those values and deploy the app.
+These values are synced at deploy time. The `worker` scope only applies to the worker service.
 
-## Runtime config
+## Runtime Shape
 
 `devopsellence.yml` keeps the runtime topology committed:
 
@@ -91,11 +76,37 @@ Push to `main`, then the workflow will sync those values and deploy the app.
 - `worker` runs `./bin/jobs`
 - both mount `app_storage` at `/rails/storage`
 
-That same mounted path holds:
+That mounted path holds:
 
 - SQLite production databases
 - Solid Queue tables
 - generated demo artifacts
+
+## Local Development
+
+```bash
+bin/setup
+bin/rails db:prepare
+bin/dev
+```
+
+In a second terminal:
+
+```bash
+bin/jobs
+```
+
+Optional local demo env:
+
+```bash
+export BANNER_TEXT="local demo"
+export DEMO_MODE="local"
+export APP_REGION="laptop"
+export REPORT_KIND="manual-run"
+export WORKER_LABEL="local-worker"
+export DEMO_SIGNING_KEY="replace-me"
+export WORKER_MARKER_SECRET="worker-only"
+```
 
 ## Test
 
