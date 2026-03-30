@@ -1,7 +1,11 @@
 #!/bin/bash -e
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
+# Prepare sqlite and Solid Queue databases before starting runtime processes.
+if [ "$1" = "bundle" ] && [ "$2" = "exec" ] && [ "$3" = "puma" ]; then
+  ./bin/rails db:prepare
+fi
+
+if [ "$1" = "./bin/jobs" ]; then
   ./bin/rails db:prepare
 fi
 

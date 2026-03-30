@@ -28,12 +28,12 @@ The worker writes JSON reports into `storage/demo/reports`. Because both service
 2. Open [devopsellence.com/setup/github-actions](https://www.devopsellence.com/setup/github-actions), create your project, and generate a deploy token.
 3. Update [`devopsellence.yml`](./devopsellence.yml) with your `organization` and `project` values from the setup flow.
 4. In your fork, add repository secret `DEVOPSELLENCE_TOKEN` with the token from setup.
-5. Optional: add `DEVOPSELLENCE_ENV_VARS` and `DEVOPSELLENCE_SECRETS` shown below.
+5. Add `DEVOPSELLENCE_SECRETS` with at least `SECRET_KEY_BASE`, then optionally add the other values shown below.
 6. Push to `main`.
 
 The included workflow in [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) will deploy from your fork and reads the app identity from `devopsellence.yml`.
 
-## Optional GitHub Runtime Values
+## GitHub Runtime Values
 
 Add these in GitHub under `Settings -> Secrets and variables -> Actions`.
 
@@ -58,6 +58,7 @@ Add these in GitHub under `Settings -> Secrets and variables -> Actions`.
 ```json
 {
   "all": {
+    "SECRET_KEY_BASE": "generate-a-long-random-string",
     "DEMO_SIGNING_KEY": "replace-with-a-long-random-value"
   },
   "worker": {
@@ -66,7 +67,7 @@ Add these in GitHub under `Settings -> Secrets and variables -> Actions`.
 }
 ```
 
-These values are synced at deploy time. The `worker` scope only applies to the worker service.
+`SECRET_KEY_BASE` is required for forked deploys. The demo-specific values are optional. All of these values are synced at deploy time, and the `worker` scope only applies to the worker service.
 
 ## Runtime Shape
 
