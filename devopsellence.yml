@@ -1,7 +1,7 @@
 schema_version: 3
 app:
   type: rails
-organization: devopsellence
+organization: default
 project: github-actions-demo-rails
 default_environment: production
 
